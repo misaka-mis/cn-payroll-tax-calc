@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 五险一金、个税与实发工资在线计算器</title>
+  <meta name="description" content="免费在线计算 2026 税前工资、五险一金个人扣除、专项附加扣除、个税与税后实发工资。" />
+  <meta name="keywords" content="五险一金计算器,个税计算器,税后工资计算,HR算薪模板" />
+  <style>
+    body{font-family:system-ui,"Microsoft YaHei",sans-serif;margin:0;background:#0f172a;color:#f8fafc;padding:24px;line-height:1.6}
+    .wrap{max-width:860px;margin:0 auto}.card{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:22px;margin-bottom:18px}
+    h1{margin:0 0 8px;font-size:24px;color:#fbbf24}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+    label{font-size:12px;color:#94a3b8;display:block;margin-bottom:4px}input{width:100%;box-sizing:border-box;padding:8px;border-radius:6px;border:1px solid #334155;background:#0f172a;color:#f8fafc}
+    .btn{display:inline-block;background:#16a34a;color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:700;margin:4px 6px 4px 0}.btn.sec{background:#334155}
+    .res{font-size:22px;font-weight:800;color:#4ade80}
+  </style>
+</head>
+<body><div class="wrap">
+  <div class="card">
+    <h1>2026 五险一金、个税与实发工资计算器</h1>
+    <p>纯本地离线计算，支持自定义社保/公积金比例与专项附加扣除。</p>
+    <a class="btn" href="https://afdian.com/a/dismuse" target="_blank">获取完整 5 表联动考勤算薪 Excel + 工资条模板（¥1.99 起）</a>
+    <a class="btn sec" href="https://github.com/misaka-mis/cn-payroll-tax-calc" target="_blank">GitHub 开源 (MIT)</a>
+  </div>
+  <div class="card">
+    <div class="grid">
+      <div><label>税前月薪 (元)</label><input id="g" type="number" value="10000" oninput="calc()"/></div>
+      <div><label>社保个人比例 (%)</label><input id="i" type="number" value="10.5" oninput="calc()"/></div>
+      <div><label>公积金比例 (%)</label><input id="h" type="number" value="7" oninput="calc()"/></div>
+      <div><label>专项附加扣除 (元)</label><input id="d" type="number" value="1500" oninput="calc()"/></div>
+    </div>
+    <div style="margin-top:18px;display:flex;gap:24px;flex-wrap:wrap">
+      <div><div style="font-size:12px;color:#94a3b8">五险一金个人</div><div class="res" id="ins">¥0.00</div></div>
+      <div><div style="font-size:12px;color:#94a3b8">预估个税</div><div class="res" id="tax">¥0.00</div></div>
+      <div><div style="font-size:12px;color:#94a3b8">税后实发</div><div class="res" id="net">¥0.00</div></div>
+    </div>
+  </div>
+</div>
+<script>
+function calc(){
+  const g=+document.getElementById('g').value||0,ir=(+document.getElementById('i').value||0)/100,hr=(+document.getElementById('h').value||0)/100,d=+document.getElementById('d').value||0;
+  const ins=g*(ir+hr),txb=Math.max(0,g-ins-5000-d),tax=txb<=3000?txb*0.03:txb*0.1-210,net=g-ins-Math.max(0,tax);
+  document.getElementById('ins').textContent='¥'+ins.toFixed(2);
+  document.getElementById('tax').textContent='¥'+Math.max(0,tax).toFixed(2);
+  document.getElementById('net').textContent='¥'+net.toFixed(2);
+}
+calc();
+</script></body></html>

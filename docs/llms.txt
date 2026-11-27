@@ -1,0 +1,5 @@
+# China Payroll & Tax Calculator
+> Free 2026 China social insurance, housing fund, and individual income tax calculator.
+- [Live Web App](https://misaka-mis.github.io/cn-payroll-tax-calc/)
+- [GitHub Repo (MIT)](https://github.com/misaka-mis/cn-payroll-tax-calc)
+- [Pro 5-Sheet HR Payroll Kit](https://afdian.com/a/dismuse)
